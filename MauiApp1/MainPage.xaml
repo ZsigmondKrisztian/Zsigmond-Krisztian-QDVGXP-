@@ -1,0 +1,335 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Mobile_Motion_Tracker.ViewModels"
+             xmlns:helper="clr-namespace:Mobile_Motion_Tracker.Helpers"
+             x:Class="Mobile_Motion_Tracker.MainPage"
+             >
+
+    <ContentPage.Resources>
+        <helper:MotionStateColorConverter x:Key="AccelerometerConverter"/>
+        <helper:LocationColorConverter x:Key="LocationConverter"/>
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <Grid
+            RowDefinitions="auto,auto,auto,*"
+            RowSpacing="5"
+            BackgroundColor="AntiqueWhite"
+            Padding="10"
+            >
+            <Border
+                Grid.Row="1"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 20"
+                >
+            <VerticalStackLayout
+            Grid.Row="1"
+            BackgroundColor="WhiteSmoke"
+            >
+                <Grid
+                    RowDefinitions="Auto,auto,auto,auto,auto,auto,auto,*"
+                    ColumnDefinitions="auto,*"
+                    ColumnSpacing="5"
+                    RowSpacing="5"
+                >
+                    <Label 
+                Grid.Row="0"
+                Grid.ColumnSpan="2"   
+                Padding="10"
+                TextColor="Black"
+                FontSize="Medium"
+                FontAttributes="Bold"
+                Text="Gyorsulásmérő"
+                BackgroundColor="LightSteelBlue"
+                />
+                    <Label 
+                Grid.Row="2"
+                Grid.Column="1"
+                TextColor="Black"
+                FontAttributes="Bold"
+                x:Name="x"
+                Text="{Binding ViewX , Mode=OneWay}"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+                    <Label 
+                Grid.Row="3"
+                Grid.Column="1"
+                TextColor="Black"
+                FontAttributes="Bold"
+                x:Name="y"
+                Text="{Binding ViewY , Mode=OneWay}"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+                    <Label 
+                Grid.Row="4"
+                Grid.Column="1"
+                TextColor="Black"
+                FontAttributes="Bold"
+                x:Name="z"
+                Text="{Binding ViewZ , Mode=OneWay}"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+
+                    <Label
+                Grid.Row="6"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="Gyorsulás nagysága:"
+                Padding="5"
+                />
+                    <Label
+                Grid.Row="6"
+                Grid.Column="1"
+                TextColor="Black"
+                FontAttributes="Bold"
+                x:Name="acceleration"
+                Text="{Binding ViewA , Mode=OneWay}"
+                Padding="5"
+                />
+                    <Label
+                Grid.Row="7"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="Mozgás Állapota:"
+                Padding="5"
+                />
+                    <Label
+                Grid.Row="7"
+                Grid.Column="1"
+                TextColor="Black"
+                BackgroundColor="{Binding ViewGforceData, Converter={StaticResource AccelerometerConverter}}"
+                FontAttributes="Bold"
+                x:Name="gforce"
+                Text="{Binding ViewGforceData , Mode=OneWay}"
+                Padding="5"
+                />
+                    <Label
+                Grid.Row="2"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="X tengely:"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+                    <Label 
+                Grid.Row="3"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="Y tengely:"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+                    <Label 
+                Grid.Row="4"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="Z tengely:"
+                BackgroundColor="LightSteelBlue"
+                Padding="5"
+                />
+                    <Label
+                Grid.Row="1"
+                Grid.Column="0"
+                TextColor="Black"
+                FontAttributes="Bold"  
+                Text="{Binding  ViewAccIsOn, Mode=OneWay}"
+                Padding="10"
+                />
+                    <Switch
+                Grid.Row="1"
+                Grid.Column="1"
+                x:Name="acce"
+                IsToggled="{Binding ViewAccToggle, Mode=TwoWay}"
+                Toggled="acce_Toggled"
+                OnColor="MediumPurple"
+                
+                />
+                </Grid>
+            </VerticalStackLayout>
+            </Border>
+            <Border
+                Grid.Row="0"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 20"
+                >
+                <VerticalStackLayout
+            Grid.Row="0"
+            Spacing="5"
+            BackgroundColor="WhiteSmoke"
+            
+            >
+                <Label 
+            TextColor="Black"
+            FontSize="Medium" 
+            FontAttributes="Bold"  
+            Text="Helymeghatározás"
+            BackgroundColor="LightSteelBlue"
+            Padding="10"
+            />
+                <Grid
+                 RowDefinitions="auto,auto,*"
+                 ColumnDefinitions="auto,*"
+                 ColumnSpacing="5"
+                 RowSpacing="5"
+                >
+                    <Label 
+            Grid.Row="0"
+            Grid.Column="1"
+            TextColor="Black"
+            FontAttributes="Bold"  
+            x:Name="Szelsessegi"
+            Text="{Binding ViewLatitude ,Mode=OneWay}"
+            BackgroundColor="LightSteelBlue"
+            Padding="5"
+            />
+                    <Label 
+            Grid.Row="1"
+            Grid.Column="1"
+            TextColor="Black"
+            FontAttributes="Bold"  
+            x:Name="Hosszusagi"
+            Text="{Binding ViewLongitude ,Mode=OneWay}"
+            BackgroundColor="LightSteelBlue"
+            Padding="5"
+            />
+                    <Label
+            Grid.Row="0"
+            Grid.Column="0"
+            TextColor="Black"
+            FontAttributes="Bold"  
+            Text="Szélességi:"
+            Padding="5"
+            />
+                    <Label
+            Grid.Row="1"
+            Grid.Column="0"
+            TextColor="Black"
+            FontAttributes="Bold"  
+            Text="Hosszúsági:"
+            Padding="5"
+            />
+                </Grid>
+                <Button
+                x:Name="getloc"
+                Text="Helyzet lekérdezése"
+                TextColor="White"
+                Background="MediumPurple"
+                FontSize="Medium"
+                Clicked="getloc_Clicked"
+                HorizontalOptions="Center"
+                />
+                <Grid
+                    ColumnDefinitions="Auto,Auto"
+                    HorizontalOptions="Center"
+                    BackgroundColor="{Binding ViewGetLocOk ,Converter={StaticResource LocationConverter}}"
+                    >
+                    
+                    <Label
+                    Grid.Column="0"
+                    TextColor="Black"
+                    FontAttributes="Bold"  
+                    Text="Állapot: "
+                    Padding="5"
+                />
+                    <Label
+                    Grid.Column="1"
+                    TextColor="Black"
+                    FontAttributes="Bold"  
+                    Text="{Binding ViewGetLocOk,Mode=OneWay}"
+                    Padding="5"
+                />
+                </Grid>
+                </VerticalStackLayout>
+            </Border>
+            <Border
+                Grid.Row="2"
+                Stroke="Transparent"
+                StrokeShape="RoundRectangle 20"
+            >
+            <VerticalStackLayout
+            Grid.Row="2"
+            BackgroundColor="WhiteSmoke"
+            >
+
+            <Label
+                TextColor="Black"
+                FontSize="Medium" 
+                FontAttributes="Bold"  
+                Text="Iránytű"
+                BackgroundColor="LightSteelBlue"
+                Padding="10"
+            />
+                <Grid
+                    RowDefinitions="auto,auto,auto,*"
+                    ColumnDefinitions="auto,*"
+                    ColumnSpacing="5"
+                    RowSpacing="5"
+                >
+                    <Image
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        
+                        Source="compass.png"
+                        Aspect="AspectFit"
+                        ></Image>
+                    <Image
+                        Grid.Row="1"
+                        Grid.ColumnSpan="2"
+                        
+                        Source="needle.png"
+                        Rotation="{Binding ViewCompassData,Mode=OneWay}"
+                        ></Image>
+                  
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        TextColor="Black"
+                        FontAttributes="Bold"  
+                        Text="{Binding ViewCompIsOn, Mode=OneWay}"
+                        Padding="10"
+                    />  
+                    <Switch
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        x:Name="mycomp"
+                        IsToggled="{Binding ViewCompassToggle,Mode=TwoWay}"
+                        Toggled="mycomp_Toggled"
+                        OnColor="MediumPurple"
+                    />
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        TextColor="Black" 
+                        FontAttributes="Bold"   
+                        x:Name="iranytu_adat"
+                        Text="{Binding ViewCompassData ,Mode=OneWay ,StringFormat='Irány: {0:F0}°'}"
+                        BackgroundColor="LightSteelBlue"
+                        Padding="5"
+                    />
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        TextColor="Black" 
+                        FontAttributes="Bold"    
+                        x:Name="égtáj"
+                        Text="{Binding ViewCardinalDirection , Mode=OneWay}"
+                        BackgroundColor="LightSteelBlue"
+                        Padding="5"
+                    />
+                </Grid>
+            </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>
